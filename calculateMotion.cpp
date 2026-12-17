@@ -21,14 +21,14 @@ vector<Particle> calculateMotion(const vector<Particle>& particles, int steps, d
     vector<Particle> current = particles;
     vector<double> ax(n), ay(n);
 
-    for (int step = 0; step < steps; ++step) {
+    for (int step = 0; step < steps; step++) {
 
         #pragma omp parallel for schedule(runtime)
-        for (int i = 0; i < n; ++i) {
+        for (int i = 0; i < n; i++) {
             double fx = 0.0;
             double fy = 0.0;
 
-            for (int j = 0; j < n; ++j) {
+            for (int j = 0; j < n; j++) {
                 if (i == j) continue;
 
                 double dx = current[j].x - current[i].x;
@@ -48,7 +48,7 @@ vector<Particle> calculateMotion(const vector<Particle>& particles, int steps, d
         }
 
         #pragma omp parallel for schedule(runtime)
-        for (int i = 0; i < n; ++i) {
+        for (int i = 0; i < n; i++) {
             current[i].vx += ax[i] * dt;
             current[i].vy += ay[i] * dt;
 
