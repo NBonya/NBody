@@ -21,7 +21,7 @@ vector<Particle> generateParticles(int n) {
     uniform_real_distribution<double> vel(-0.1, 0.1);
     uniform_real_distribution<double> mass(0.5, 10.0);
 
-    for (int i = 0; i < n; ++i) {
+    for (int i = 0; i < n; i++) {
         particles[i].x  = pos(gen);
         particles[i].y  = pos(gen);
         particles[i].vx = vel(gen);
